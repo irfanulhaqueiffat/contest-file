@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+      <div class="atm">
+    <div class="panel">
+      <h1>MI Bank ATM 
+     </h1>
+      <!-- <div class="muted">Simple, local demo — data saved to your browser (localStorage)</div> -->
+      <div class="display" style="margin-top:12px">
+        <div class="row"><div class="muted">Account Holder</div><div id="holder">Asif</div></div>
+        <div class="row"><div class="muted">Account ID</div><div id="acctId">ACCT-0001</div></div>
+        <div class="row"><div class="muted">Available Balance</div><div class="big" id="balance">৳ 5,000</div></div>
+        <div class="row"><div class="muted">Status</div><div id="status">Locked — insert card / login</div></div>
+
+        <div style="margin-top:6px"><button class="btn primary" id="insertCard">Insert Card (Guest)</button></div>
+
+        <h3 style="margin-top:12px">Transaction Log</h3>
+        <div class="log" id="log">No transactions yet.</div>
+      </div>
+      <footer>Default PIN: <strong>1234</strong> — Use "Insert Card (Guest)" to auto-login, or "Login with PIN" if you prefer.</footer>
+    </div>
+
+    <div class="panel controls">
+      <div class="muted">Amount input</div>
+      <div class="amount-display" id="amountDisplay">৳ 0</div>
+
+      <div class="numpad" id="numpad">
+        <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+        <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+        <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+        <div class="key">CLR</div><div class="key">0</div><div class="key">DEL</div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <button class="btn primary" id="confirmWithdraw" disabled>Confirm Withdraw</button>
+        <button class="btn" id="confirmDeposit" disabled>Confirm Deposit</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <button class="btn" id="quick100" disabled>100</button>
+        <button class="btn" id="quick500" disabled>500</button>
+        <button class="btn" id="quick1000" disabled>1000</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px">
+        <button class="btn" id="btnCheckBalance" disabled>Check Balance</button>
+        <button class="btn" id="btnToken" disabled>Get Balance Token</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <button class="btn" id="btnChangePin" disabled>Change PIN</button>
+        <button class="btn" id="btnLogout">Logout</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <button class="btn" id="downloadLog" disabled>Download Log</button>
+        <button class="btn danger" id="resetBtn">Reset Account</button>
+      </div>
+
+      <div style="margin-top:10px" class="helper">Tip: Use the keypad to enter amounts. Withdraw will validate balance and then show denomination breakdown.</div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>Insert Card / Login</h3>
+      <div class="field"><label class="muted">Account ID (optional)</label><input id="loginAcct" type="text" placeholder="e.g. ACCT-0001"></div>
+      <div class="field"><label class="muted">Enter 4-digit PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder=" PIN "></div>
+      <div style="display:flex; gap:8px; margin-top:8px"><button class="btn primary" id="btnLogin">Login</button><button class="btn" id="btnUseGuest">Use Guest Card</button><button class="btn" id="btnCloseLogin">Close</button></div>
+      <div style="margin-top:8px" class="helper">If you don't have a card, click <strong>Use Guest Card</strong>. Default PIN is <strong>1234</strong>.</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="denomModal">
+    <div class="modal">
+      <h3>Denomination breakdown</h3>
+      <pre id="denomContent" style="white-space:pre-wrap; margin:8px 0"></pre>
+      <div style="display:flex; gap:8px"><button class="btn primary" id="denomClose">OK</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tokenModal">
+    <div class="modal">
+      <h3>Balance Token</h3>
+      <div id="tokenContent"></div>
+      <div style="display:flex; gap:8px; margin-top:12px"><button class="btn primary" id="printToken">Print / Save</button><button class="btn" id="closeToken">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="changePinModal">
+    <div class="modal">
+      <h3>Change PIN</h3>
+      <div class="field"><label class="muted">Current PIN</label><input id="curPin" type="password" maxlength="4" inputmode="numeric"></div>
+      <div class="field"><label class="muted">New PIN (4 digits)</label><input id="newPin" type="password" maxlength="4" inputmode="numeric"></div>
+      <div class="field"><label class="muted">Confirm New PIN</label><input id="confirmNewPin" type="password" maxlength="4" inputmode="numeric"></div>
+      <div style="display:flex; gap:8px"><button class="btn primary" id="savePinBtn">Save PIN</button><button class="btn" id="cancelPinBtn">Cancel</button></div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="js/java.js"></script>
+</body>
+</html>
